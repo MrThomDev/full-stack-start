@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.ts",
+    "dev": "node --watch-path=tokens --watch-preserve-output build.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
@@ -12,7 +13,7 @@
     "style-dictionary": "^5.8.0"
   },
   "exports": {
-    "./tokens.css": "./dist/tokens.css",
-    "./tokens.ts": "./dist/tokens.ts"
+    ".": "./dist/tokens.ts",
+    "./tokens.css": "./dist/tokens.css"
   }
 }

@@ -1,0 +1,36 @@
+.indicator {
+  --indicator-fg: var(--color-status-warning-fg);
+  --indicator-bg: var(--color-status-warning-bg);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--indicator-fg);
+  background: var(--indicator-bg);
+}
+
+.indicator[data-status="connected"] {
+  --indicator-fg: var(--color-status-success-fg);
+  --indicator-bg: var(--color-status-success-bg);
+}
+
+.indicator[data-status="disconnected"] {
+  --indicator-fg: var(--color-status-danger-fg);
+  --indicator-bg: var(--color-status-danger-bg);
+}
+
+.dot {
+  width: var(--space-xs);
+  height: var(--space-xs);
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+.id {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+}
