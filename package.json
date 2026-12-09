@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "pnpm tokens:build && pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "start": "pnpm --filter @app/server start",
     "tokens:build": "pnpm --filter @app/tokens build",
     "test": "pnpm tokens:build && vitest run",
     "lint": "pnpm tokens:build && eslint .",

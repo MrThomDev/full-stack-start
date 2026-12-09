@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch src/index.ts",
+    "start": "node src/index.ts --client-dir ../web/dist",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

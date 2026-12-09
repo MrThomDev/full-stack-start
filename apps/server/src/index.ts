@@ -1,10 +1,18 @@
+import path from "node:path";
+import { parseArgs } from "node:util";
 import { createServer } from "./server.ts";
 
 const SHUTDOWN_TIMEOUT_MS = 10_000;
 
+// --client-dir <path>: serve the built client from there (relative to cwd).
+const { values: args } = parseArgs({
+  options: { "client-dir": { type: "string" } },
+});
+const clientDir = args["client-dir"];
+
 const server = await createServer({
   port: Number(process.env.PORT ?? 3000),
-  clientDir: process.env.CLIENT_DIR,
+  clientDir: clientDir === undefined ? undefined : path.resolve(clientDir),
 });
 console.log(`Server listening on ${server.url}`);
 
