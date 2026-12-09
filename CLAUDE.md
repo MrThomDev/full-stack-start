@@ -55,8 +55,9 @@ packages/tokens/
 
 ## Commands
 
-- `pnpm dev` builds tokens, then runs the server (watch) and Vite in parallel
-- `pnpm build` · `pnpm start` (production server that also serves the built client)
+- `pnpm dev` builds tokens, then runs the server (`node --watch`) and Vite in parallel
+- `pnpm dev:server` · `pnpm dev:web` run one side alone
+- `pnpm build` · `pnpm start` (production server that also serves the built client) · `pnpm prod` (build, then start)
 - `pnpm test` · `pnpm lint` · `pnpm format` · `pnpm typecheck`
 - `docker build -t full-stack-start .` · `docker run -p 3000:3000 full-stack-start`
 

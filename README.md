@@ -33,15 +33,20 @@ The template is deliberately lean. It has no database, no auth and no multi-inst
 
 ## Commands
 
-| Command          | What it does                                                                       |
-| ---------------- | ---------------------------------------------------------------------------------- |
-| `pnpm dev`       | Builds tokens, then runs the server (watch mode, port 3000) and Vite (port 5173)   |
-| `pnpm build`     | Builds tokens and the client into `apps/web/dist`                                  |
-| `pnpm start`     | Runs the production server on port 3000, serving the API, sockets and built client |
-| `pnpm test`      | Runs all tests with Vitest                                                         |
-| `pnpm lint`      | Lints with ESLint                                                                  |
-| `pnpm typecheck` | Type-checks every package                                                          |
-| `pnpm format`    | Formats with Prettier (`pnpm format:check` checks without writing)                 |
+| Command           | What it does                                                                       |
+| ----------------- | ---------------------------------------------------------------------------------- |
+| `pnpm dev`        | Builds tokens, then runs the server (watch mode, port 3000) and Vite (port 5173)   |
+| `pnpm dev:server` | Runs only the server in watch mode                                                 |
+| `pnpm dev:web`    | Runs only Vite, plus the tokens watcher                                            |
+| `pnpm build`      | Builds tokens and the client into `apps/web/dist`                                  |
+| `pnpm start`      | Runs the production server on port 3000, serving the API, sockets and built client |
+| `pnpm prod`       | `pnpm build`, then `pnpm start`                                                    |
+| `pnpm test`       | Runs all tests with Vitest                                                         |
+| `pnpm lint`       | Lints with ESLint                                                                  |
+| `pnpm typecheck`  | Type-checks every package                                                          |
+| `pnpm format`     | Formats with Prettier (`pnpm format:check` checks without writing)                 |
+
+In watch mode the server restarts whenever a file under `apps/server/src` changes. It uses Node's built-in `node --watch`, so Nodemon isn't needed.
 
 Docker:
 
